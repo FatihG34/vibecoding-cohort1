@@ -25,6 +25,10 @@ app.py                  # Flask uygulaması; routing, doğrulama, oturum yöneti
 llm.py                  # OpenAI istemcisi; hafızasız stream_llm() fonksiyonu
 asistan.py              # Asistan sınıfı; conversation history + stream_sohbet()
 agent.py                # Agent sınıfı; tool-calling agentic loop + calistir() generator
+backend/
+  tools/
+    __init__.py         # Agent araç kayıtları: TOOL_DEFINITIONS + TOOL_FUNCTIONS
+    metin_istatistikleri.py # Metin karakter/kelime/satır istatistik aracı
 frontend/
   index.html            # LLM arayüzü: tek seferlik prompt/yanıt sayfası
   asistan.html          # Asistan arayüzü: çok turlu, baloncuklu sohbet sayfası
@@ -35,7 +39,7 @@ CLAUDE.md               # Claude Code'a mimari rehberlik
 AGENTS.md               # Bu dosya; geliştirici ve ajan kuralları
 ```
 
-Backend routing ve doğrulama `app.py`'de kalır. Provider'a özgü LLM çağrıları `llm.py`, `asistan.py` veya `agent.py`'de kalır. Statik dosyalar `frontend/` altına eklenir.
+Backend routing ve doğrulama `app.py`'de kalır. Provider'a özgü LLM çağrıları `llm.py`, `asistan.py` veya `agent.py`'de kalır. Agent araçları `backend/tools/` altında tanımlanır ve `backend/tools/__init__.py` içindeki `TOOL_DEFINITIONS` ile `TOOL_FUNCTIONS` kayıtlarına eklenir. Statik dosyalar `frontend/` altına eklenir.
 
 ---
 

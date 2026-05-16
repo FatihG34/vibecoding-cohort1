@@ -50,6 +50,7 @@ Flask backend + vanilla JS frontend. Üç ayrı sayfa sunar:
 - **`llm.py`** — OpenAI istemcisi kurulumu ve `stream_llm()` fonksiyonu. Tek seferlik, history'siz.
 - **`asistan.py`** — `Asistan` sınıfı. Conversation history tutan, `sohbet()` ve `stream_sohbet()` metodları.
 - **`agent.py`** — `Agent` sınıfı. Tool-calling agentic loop; `calistir()` generator'ı her adımda event dict'i yield eder. Tool'lar: `terminal`, `dosya_oku`, `dosya_yaz`.
+- **`backend/tools/`** — Agent tool kayıtları. `TOOL_DEFINITIONS` OpenAI tool şemalarını, `TOOL_FUNCTIONS` Python fonksiyon dispatch map'ini sağlar. Mevcut ek araç: `metin_istatistikleri`.
 - **`frontend/index.html`** — LLM arayüzü. Tek prompt → tek yanıt.
 - **`frontend/asistan.html`** — Sohbet arayüzü. Baloncuklu, çok turlu, session tabanlı.
 - **`frontend/agent.html`** — Agent arayüzü. Her adımı, tool call'ları, sonuçlarını ve thinking text'ini görsel olarak gösterir.
@@ -93,5 +94,5 @@ Flask backend + vanilla JS frontend. Üç ayrı sayfa sunar:
 - `llm.py` modül yüklendiğinde `client = OpenAI()` oluşturulur; `OPENAI_API_KEY` `.env`'de yoksa uygulama başlamaz.
 - `_asistanlar` ve `_agentlar` dict'leri sunucu hafızasındadır; sunucu yeniden başlatılınca tüm oturumlar sıfırlanır.
 - Asistan yanıtları `text/plain`, agent yanıtları `application/x-ndjson` olarak stream edilir.
-- Agent terminal tool'u `/tmp/agent_workspace` dizininde çalışır; `shell=True` ile arbitrary komut çalıştırır (eğitim ortamı, localhost).
+- Agent built-in terminal tool'u `/tmp/agent_workspace` dizininde çalışır; `shell=True` ile arbitrary komut çalıştırır (eğitim ortamı, localhost). Ek agent araçları `backend/tools/__init__.py` içindeki `TOOL_DEFINITIONS` ve `TOOL_FUNCTIONS` üzerinden kaydedilir.
 - Agent `thinking` event'i: model tool çağrısından önce metin üretirse bu `thinking` olarak işaretlenir; son yanıt `text` olarak işaretlenir.
